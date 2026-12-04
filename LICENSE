@@ -1,0 +1,56 @@
+CYBER ARMOR AGENT — PROPRIETARY BINARY LICENSE
+Version 1.1 — December 4, 2026
+
+Copyright (c) 2026 the Cyber Armor rights holders. All rights reserved.
+
+1. Scope. This license governs only the original Cyber Armor agent executable
+and original accompanying files distributed as an official agent binary
+package (the "Agent"). It does not license the Cyber Armor controller, source
+repository or any independent third-party software.
+
+2. Permitted use. Subject to these terms, the Cyber Armor rights holders
+("Licensor") grant a non-exclusive, royalty-free license to download,
+install and execute unmodified official Agent binaries on devices the
+recipient owns or is authorized to administer. The recipient may retain
+reasonable internal deployment and backup copies, including copies used by
+service providers acting solely on the recipient's behalf and bound to
+protect them under equivalent restrictions.
+
+3. Restrictions. Without separate written permission from the Licensor,
+the recipient may not redistribute the Agent publicly, sublicense or sell
+the Agent as a standalone product, remove notices, or modify or distribute
+modified versions of the Licensor's original Agent components. Reverse
+engineering is restricted only to the extent permitted by applicable law;
+mandatory statutory rights are not limited by this license.
+
+4. No source-code grant. This license grants no access to, or rights to
+redistribute, the Licensor's private source code. It does not grant any
+rights to Cyber Armor trademarks, logos or service marks.
+
+5. Third-party software. The Agent may include or be linked with
+third-party libraries under their own licenses. The applicable third-party
+licenses govern those components independently and take precedence over
+any conflicting restriction in this license. Nothing here removes any
+source, notice, attribution, patent or other rights or obligations under
+those third-party licenses.
+
+6. Termination. This license terminates upon a material breach that is
+not cured within 30 days after written notice, where a cure is possible.
+On termination, the recipient must stop using the affected Agent copies,
+except to the extent a mandatory law or a separate third-party license
+permits otherwise.
+
+7. Warranty and liability. To the maximum extent permitted by applicable
+law, the Agent is supplied "AS IS", without warranties of merchantability,
+fitness for a particular purpose or noninfringement. To the maximum extent
+permitted by applicable law, the Licensor is not liable for indirect,
+incidental, special or consequential damages from use of the Agent.
+Nothing excludes liability or statutory rights that cannot legally be
+excluded or limited.
+
+8. Other rights. Ownership and all rights not expressly granted remain
+with the respective rights holders. An additional written agreement with
+the Licensor may grant different rights.
+
+This is the Cyber Armor project's original-component binary license.
+Third-party notices and licenses must accompany any public release.
