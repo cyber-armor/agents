@@ -1,0 +1,11 @@
+{
+  "key_set_schema": "cyberarmor.agent-release-key-set.v1",
+  "keys": [
+    {
+      "key_id": "ca-agent-release-1",
+      "role": "current",
+      "public_key_file": "ca-agent-release-1.pub.pem",
+      "public_key_sha256": "ee9b8c386d11d07cbd28d93081d88fb2016fcc3ac4dda4fbf23c1e37db14896f"
+    }
+  ]
+}
