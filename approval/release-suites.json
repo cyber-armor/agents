@@ -1,0 +1,13 @@
+{
+  "suites_schema": "cyberarmor.agent-release-suites.v1",
+  "suites": [
+    {
+      "name": "linux-ci-checks-v1",
+      "component_family": "linux",
+      "test_only": true,
+      "channels": [
+        "development"
+      ]
+    }
+  ]
+}
