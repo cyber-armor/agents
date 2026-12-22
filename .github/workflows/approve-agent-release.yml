@@ -1,0 +1,112 @@
+name: Approve Agent release
+
+# ADR-0074 (source of truth: cyber-armor/wlan-fabric, deploy/agents-repo/).
+# Approves, withdraws or revokes one Agent release and publishes the signed
+# index on the release-index branch. Builds nothing and never reads the private
+# source repository. Every action waits in the environment
+# agent-release-approval, whose required reviewer is the owner.
+run-name: ${{ inputs.action }} ${{ inputs.release_tag }}
+
+on:
+  workflow_dispatch:
+    inputs:
+      action:
+        description: approve, withdraw or revoke
+        type: choice
+        options: [approve, withdraw, revoke]
+        required: true
+      release_tag:
+        description: Release tag, for example linux-agent-0.5.2-dev.7
+        type: string
+        required: true
+      candidate_sha256:
+        description: >-
+          approve only: the release-candidate.json SHA-256 from the private release run summary,
+          exactly as shown there
+        type: string
+        default: ''
+      reason:
+        description: withdraw and revoke only - why (printable ASCII, up to 200 characters)
+        type: string
+        default: ''
+
+permissions: {}
+
+jobs:
+  verify:
+    # No secrets, no environment, read-only token: checks the published bytes
+    # and shows the digests the owner reviews before approving.
+    name: Verify published bytes
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    permissions:
+      contents: read
+    outputs:
+      manifest_sha256: ${{ steps.candidate.outputs.manifest_sha256 }}
+    env:
+      ACTION: ${{ inputs.action }}
+      TAG: ${{ inputs.release_tag }}
+      CANDIDATE_SHA256: ${{ inputs.candidate_sha256 }}
+      REASON: ${{ inputs.reason }}
+      WORK: ${{ runner.temp }}/approval
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - name: Check inputs
+        run: bash approval/approve.sh inputs
+      - name: Pinned Cosign
+        run: bash approval/approve.sh cosign
+      - name: Check the published candidate against its description
+        id: candidate
+        if: inputs.action == 'approve'
+        run: |
+          bash approval/approve.sh candidate
+          echo "manifest_sha256=$(sha256sum "$WORK/component-release.json" | cut -d' ' -f1)" >> "$GITHUB_OUTPUT"
+      - name: Verify the current index and every release it lists
+        run: bash approval/approve.sh index
+      - name: Planned index change
+        run: bash approval/approve.sh plan
+
+  approve:
+    # The owner approves this job. It downloads and checks everything again,
+    # signs with the Azure Key Vault key (OIDC, no stored secret) and publishes.
+    name: Sign and publish
+    needs: verify
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    environment: agent-release-approval
+    concurrency:
+      group: agent-release-index
+      cancel-in-progress: false
+    permissions:
+      contents: write
+      id-token: write
+    env:
+      ACTION: ${{ inputs.action }}
+      TAG: ${{ inputs.release_tag }}
+      CANDIDATE_SHA256: ${{ inputs.candidate_sha256 }}
+      REASON: ${{ inputs.reason }}
+      WORK: ${{ runner.temp }}/approval
+      GH_TOKEN: ${{ github.token }}
+      EXPECTED_MANIFEST_SHA256: ${{ needs.verify.outputs.manifest_sha256 }}
+      AGENT_RELEASE_KMS_KEY: ${{ vars.AGENT_RELEASE_KMS_KEY }}
+      AZURE_TENANT_ID: ${{ vars.AZURE_TENANT_ID }}
+      AZURE_CLIENT_ID: ${{ vars.AZURE_CLIENT_ID }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - name: Check inputs
+        run: bash approval/approve.sh inputs
+      - name: Pinned Cosign
+        run: bash approval/approve.sh cosign
+      - name: Check the published candidate again
+        if: inputs.action == 'approve'
+        run: bash approval/approve.sh candidate
+      - name: Sign the manifest and attach it to the release
+        if: inputs.action == 'approve'
+        run: bash approval/approve.sh manifest
+      - name: Write, sign and publish the next index
+        run: bash approval/approve.sh publish
