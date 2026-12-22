@@ -8,6 +8,14 @@
       "channels": [
         "development"
       ]
+    },
+    {
+      "name": "linux-enrollment-v1",
+      "component_family": "linux",
+      "test_only": false,
+      "channels": [
+        "development"
+      ]
     }
   ]
 }
