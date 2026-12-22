@@ -48,12 +48,14 @@ jobs:
       TAG: ${{ inputs.release_tag }}
       CANDIDATE_SHA256: ${{ inputs.candidate_sha256 }}
       REASON: ${{ inputs.reason }}
-      WORK: ${{ runner.temp }}/approval
       GH_TOKEN: ${{ github.token }}
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
           persist-credentials: false
+      - name: Work folder
+        # The runner context is not available in a job's env; RUNNER_TEMP is, in steps.
+        run: echo "WORK=$RUNNER_TEMP/approval" >> "$GITHUB_ENV"
       - name: Check inputs
         run: bash approval/approve.sh inputs
       - name: Pinned Cosign
@@ -88,7 +90,6 @@ jobs:
       TAG: ${{ inputs.release_tag }}
       CANDIDATE_SHA256: ${{ inputs.candidate_sha256 }}
       REASON: ${{ inputs.reason }}
-      WORK: ${{ runner.temp }}/approval
       GH_TOKEN: ${{ github.token }}
       EXPECTED_MANIFEST_SHA256: ${{ needs.verify.outputs.manifest_sha256 }}
       AGENT_RELEASE_KMS_KEY: ${{ vars.AGENT_RELEASE_KMS_KEY }}
@@ -98,6 +99,9 @@ jobs:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
           persist-credentials: false
+      - name: Work folder
+        # The runner context is not available in a job's env; RUNNER_TEMP is, in steps.
+        run: echo "WORK=$RUNNER_TEMP/approval" >> "$GITHUB_ENV"
       - name: Check inputs
         run: bash approval/approve.sh inputs
       - name: Pinned Cosign
