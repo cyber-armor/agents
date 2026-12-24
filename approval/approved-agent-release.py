@@ -122,6 +122,12 @@ def body(d, with_urls=None):
         if roles[a["file"]] == "package":
             need(native is not None, "package without native signature")
     need(mapped == {n for n, r in roles.items() if r in DISTRIBUTABLE}, "unmapped distributable")
+    # A package installs exactly one executable of its target, which the release names as that target's binary
+    # (ADR-0074 step 4: the Windows MSI and the PE inside it).
+    for a in artifacts:
+        if roles[a["file"]] == "package":
+            need(sum(1 for b in artifacts if roles[b["file"]] == "binary" and b["target_os"] == a["target_os"]
+                     and b["architecture"] == a["architecture"]) == 1, "package payload")
     v = d["vulnerability_disposition"]
     closed(v, "status report_file")
     need(v["status"] in VULNERABILITY and roles.get(v["report_file"]) == "vulnerability_report",
