@@ -16,6 +16,14 @@
       "channels": [
         "development"
       ]
+    },
+    {
+      "name": "windows-ci-checks-v1",
+      "component_family": "windows",
+      "test_only": false,
+      "channels": [
+        "development"
+      ]
     }
   ]
 }
