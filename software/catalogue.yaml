@@ -315,6 +315,6 @@ titles:
       - {publisher: Eclipse Adoptium, name: Eclipse Temurin JRE with Hotspot 25}
     signer: Eclipse Foundation
     installer: msi
-    close: [java.exe, javaw.exe]
+    # no close: what runs on Java is another program, often a business one or a service
 
 stops: []
