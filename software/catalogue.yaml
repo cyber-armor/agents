@@ -1,0 +1,320 @@
+# Cyber Armor's list of programs. The feed hub reads it every night and signs it; the platforms load it from there.
+# A change is a pull request the owner merges. Nothing else has to be released for it to take effect.
+#
+# The list holds no versions to install, no addresses and no checksums: those are winget's, read daily.
+#
+# titles
+#   id         never changed or reused: policies refer to it
+#   level      suggested = install and update; known = recognised and reported only
+#   winget     the winget package
+#   recognise  an installed program with exactly this publisher whose name starts like this; the longest name decides
+#              as: other_edition  a copy of the program that never counts as the right one (a beta)
+#              as: not_this       another program that only shares the name
+# suggested titles also have
+#   signer     the organisation in the vendor's certificate, or not_signed_by_vendor: true
+#   installer  which of winget's installers is used: msi, inno, nullsoft, burn or exe
+#   arguments  exe: the complete list; the others: added to the Agent's own silent settings. One argument per line,
+#              without quotes
+#   close      the programs that must be closed for an update
+#   updates_itself  the program's own updater stays in charge
+#   update_only     never installed where it is missing
+# stops        a version nobody may install any more: title (or winget, for a package outside this list),
+#              version (in quotes, or all) and reason
+schema: cyberarmor.software-catalogue.v2
+
+types:
+  - {id: browser, name: Browsers}
+  - {id: remote-access, name: Remote access}
+  - {id: vpn, name: VPN}
+  - {id: security, name: Security products}
+
+titles:
+  # Browsers
+  - id: firefox
+    name: Firefox
+    type: browser
+    level: suggested
+    winget: Mozilla.Firefox
+    recognise:
+      - {publisher: Mozilla, name: Mozilla Firefox}
+      - {publisher: Mozilla, name: Mozilla Firefox ESR, as: other_edition}
+      - {publisher: Mozilla, name: Firefox Developer Edition, as: other_edition}
+    signer: Mozilla Corporation
+    installer: nullsoft
+    close: [firefox.exe]
+    updates_itself: true
+  - id: chrome
+    name: Google Chrome
+    type: browser
+    level: suggested
+    winget: Google.Chrome
+    recognise:
+      - {publisher: Google LLC, name: Google Chrome}
+      - {publisher: Google LLC, name: Google Chrome Beta, as: other_edition}
+      - {publisher: Google LLC, name: Google Chrome Dev, as: other_edition}
+      - {publisher: Google LLC, name: Google Chrome Canary, as: other_edition}
+    signer: Google LLC
+    installer: msi
+    close: [chrome.exe]
+    updates_itself: true
+  - id: edge
+    name: Microsoft Edge
+    type: browser
+    level: suggested
+    winget: Microsoft.Edge
+    recognise:
+      - {publisher: Microsoft Corporation, name: Microsoft Edge}
+      - {publisher: Microsoft Corporation, name: Microsoft Edge Beta, as: other_edition}
+      - {publisher: Microsoft Corporation, name: Microsoft Edge Dev, as: other_edition}
+      - {publisher: Microsoft Corporation, name: Microsoft Edge Canary, as: other_edition}
+      - {publisher: Microsoft Corporation, name: Microsoft Edge WebView2, as: not_this}
+      - {publisher: Microsoft Corporation, name: Microsoft Edge Update, as: not_this}
+    signer: Microsoft Corporation
+    installer: msi
+    close: [msedge.exe]
+    updates_itself: true
+    update_only: true
+  - id: brave
+    name: Brave
+    type: browser
+    level: known
+    winget: Brave.Brave
+    recognise:
+      - {publisher: Brave Software Inc, name: Brave}
+  - id: opera
+    name: Opera
+    type: browser
+    level: known
+    winget: Opera.Opera
+    recognise:
+      - {publisher: Opera Software, name: Opera}
+  - id: vivaldi
+    name: Vivaldi
+    type: browser
+    level: known
+    winget: Vivaldi.Vivaldi
+    recognise:
+      - {publisher: Vivaldi Technologies AS., name: Vivaldi}
+  - id: tor-browser
+    name: Tor Browser
+    type: browser
+    level: known
+    winget: TorProject.TorBrowser
+    recognise:
+      - {publisher: Tor Project, name: Tor Browser}
+
+  # Remote access
+  - id: teamviewer
+    name: TeamViewer
+    type: remote-access
+    level: suggested
+    winget: TeamViewer.TeamViewer
+    recognise:
+      - {publisher: TeamViewer, name: TeamViewer}
+      - {publisher: TeamViewer, name: TeamViewer Host, as: other_edition}
+    signer: TeamViewer Germany GmbH
+    installer: nullsoft
+    close: [TeamViewer.exe]
+  - id: anydesk
+    name: AnyDesk
+    type: remote-access
+    level: suggested
+    winget: AnyDesk.AnyDesk
+    recognise:
+      - {publisher: AnyDesk Software GmbH, name: AnyDesk}
+    signer: AnyDesk Software GmbH
+    installer: exe
+    arguments:
+      - --install
+      - C:\Program Files (x86)\AnyDesk
+      - --silent
+      - --update-auto
+      - --create-shortcuts
+    close: [AnyDesk.exe]
+    updates_itself: true
+  - id: rustdesk
+    name: RustDesk
+    type: remote-access
+    level: known
+    recognise:
+      - {publisher: RustDesk, name: RustDesk}
+      - {publisher: Purslane Ltd, name: RustDesk}
+
+  # VPN
+  - id: openvpn
+    name: OpenVPN
+    type: vpn
+    level: suggested
+    winget: OpenVPNTechnologies.OpenVPN
+    recognise:
+      - {publisher: "OpenVPN, Inc.", name: OpenVPN}
+    signer: OpenVPN Inc.
+    installer: msi
+    close: [openvpn-gui.exe]
+  - id: wireguard
+    name: WireGuard
+    type: vpn
+    level: suggested
+    winget: WireGuard.WireGuard
+    recognise:
+      - {publisher: WireGuard LLC, name: WireGuard}
+    signer: WireGuard LLC
+    installer: msi
+    arguments:
+      - DO_NOT_LAUNCH=1
+    close: [wireguard.exe]
+  - id: netbird
+    name: NetBird
+    type: vpn
+    level: suggested
+    winget: Netbird.Netbird
+    recognise:
+      - {publisher: NetBird GmbH, name: NetBird}
+      - {publisher: NetBird GmbH, name: Netbird}
+    signer: NetBird GmbH
+    installer: msi
+    close: [netbird-ui.exe]
+
+  # Security products
+  - id: eset
+    name: ESET
+    type: security
+    level: known
+    recognise:
+      - {publisher: "ESET, spol. s r.o.", name: ESET Endpoint}
+      - {publisher: "ESET, spol. s r.o.", name: ESET Security}
+      - {publisher: "ESET, spol. s r.o.", name: ESET Server Security}
+      - {publisher: "ESET, spol. s r.o.", name: ESET Internet Security}
+      - {publisher: "ESET, spol. s r.o.", name: ESET NOD32}
+  - id: bitdefender
+    name: Bitdefender
+    type: security
+    level: known
+    recognise:
+      - {publisher: Bitdefender, name: Bitdefender}
+      - {publisher: Bitdefender, name: Bitdefender Agent, as: not_this}
+      - {publisher: Bitdefender, name: Bitdefender VPN, as: not_this}
+  - id: sophos
+    name: Sophos
+    type: security
+    level: known
+    recognise:
+      - {publisher: Sophos Limited, name: Sophos Endpoint}
+      - {publisher: Sophos Limited, name: Sophos Home}
+
+  # Documents and everyday tools
+  - id: acrobat-reader
+    name: Adobe Acrobat Reader
+    level: suggested
+    winget: Adobe.Acrobat.Reader.64-bit
+    recognise:
+      - {publisher: Adobe, name: Adobe Acrobat (64-bit)}
+      - {publisher: Adobe Systems Incorporated, name: Adobe Acrobat Reader, as: other_edition}
+    signer: Adobe Inc.
+    installer: exe
+    arguments:
+      - -sfx_nu
+      - /sAll
+      - /rs
+      - /msi
+    close: [Acrobat.exe]
+    updates_itself: true
+  - id: libreoffice
+    name: LibreOffice
+    level: suggested
+    winget: TheDocumentFoundation.LibreOffice
+    recognise:
+      - {publisher: The Document Foundation, name: LibreOffice}
+    signer: The Document Foundation
+    installer: msi
+    close: [soffice.exe, soffice.bin]
+  - id: 7-zip
+    name: 7-Zip
+    level: suggested
+    winget: 7zip.7zip
+    recognise:
+      - {publisher: Igor Pavlov, name: 7-Zip}
+    not_signed_by_vendor: true
+    installer: msi
+    close: [7zFM.exe, 7zG.exe]
+  - id: notepad-plus-plus
+    name: Notepad++
+    level: suggested
+    winget: Notepad++.Notepad++
+    recognise:
+      - {publisher: Notepad++ Team, name: Notepad++}
+      - {publisher: Notepad++ team (MSI installer), name: Notepad++}
+    signer: NOTEPAD++
+    installer: nullsoft
+    close: [notepad++.exe]
+  - id: vlc
+    name: VLC media player
+    level: suggested
+    winget: VideoLAN.VLC
+    recognise:
+      - {publisher: VideoLAN, name: VLC media player}
+    signer: VideoLAN
+    installer: msi
+    close: [vlc.exe]
+  - id: zoom
+    name: Zoom Workplace
+    level: suggested
+    winget: Zoom.Zoom
+    recognise:
+      - {publisher: Zoom, name: Zoom Workplace}
+    signer: Zoom Communications, Inc.
+    installer: msi
+    close: [Zoom.exe]
+  - id: keepassxc
+    name: KeePassXC
+    level: suggested
+    winget: KeePassXCTeam.KeePassXC
+    recognise:
+      - {publisher: KeePassXC Team, name: KeePassXC}
+    signer: DroidMonkey Apps, LLC
+    installer: msi
+    close: [KeePassXC.exe]
+
+  # IT staff
+  - id: git
+    name: Git
+    level: suggested
+    winget: Git.Git
+    recognise:
+      - {publisher: The Git Development Community, name: Git}
+    signer: Johannes Schindelin
+    installer: inno
+    close: [git.exe, bash.exe, mintty.exe]
+  - id: putty
+    name: PuTTY
+    level: suggested
+    winget: PuTTY.PuTTY
+    recognise:
+      - {publisher: Simon Tatham, name: PuTTY}
+    signer: Simon Tatham
+    installer: msi
+    close: [putty.exe, pageant.exe, plink.exe, pscp.exe, psftp.exe, puttygen.exe]
+  - id: winscp
+    name: WinSCP
+    level: suggested
+    winget: WinSCP.WinSCP
+    recognise:
+      - {publisher: Martin Prikryl, name: WinSCP}
+    signer: Martin Přikryl
+    installer: inno
+    arguments:
+      - /ALLUSERS
+    close: [WinSCP.exe]
+
+  # Runtime
+  - id: java
+    name: Java (Eclipse Temurin 25)
+    level: suggested
+    winget: EclipseAdoptium.Temurin.25.JRE
+    recognise:
+      - {publisher: Eclipse Adoptium, name: Eclipse Temurin JRE with Hotspot 25}
+    signer: Eclipse Foundation
+    installer: msi
+    close: [java.exe, javaw.exe]
+
+stops: []
