@@ -53,6 +53,7 @@ titles:
       - {publisher: Google LLC, name: Google Chrome Beta, as: other_edition}
       - {publisher: Google LLC, name: Google Chrome Dev, as: other_edition}
       - {publisher: Google LLC, name: Google Chrome Canary, as: other_edition}
+      - {publisher: Google LLC, name: Google Chrome OS Readiness Tool, as: not_this}
     signer: Google LLC
     installer: msi
     close: [chrome.exe]
@@ -69,6 +70,7 @@ titles:
       - {publisher: Microsoft Corporation, name: Microsoft Edge Canary, as: other_edition}
       - {publisher: Microsoft Corporation, name: Microsoft Edge WebView2, as: not_this}
       - {publisher: Microsoft Corporation, name: Microsoft Edge Update, as: not_this}
+      - {publisher: Microsoft Corporation, name: Microsoft Edge WebDriver, as: not_this}
     signer: Microsoft Corporation
     installer: msi
     close: [msedge.exe]
@@ -81,6 +83,11 @@ titles:
     winget: Brave.Brave
     recognise:
       - {publisher: Brave Software Inc, name: Brave}
+      - {publisher: Brave Software Inc, name: Brave Beta, as: other_edition}
+      - {publisher: Brave Software Inc, name: Brave Dev, as: other_edition}
+      - {publisher: Brave Software Inc, name: Brave Nightly, as: other_edition}
+      - {publisher: Brave Software Inc, name: Brave Origin, as: other_edition}
+      - {publisher: Brave Software Inc, name: Brave Updater, as: not_this}
   - id: opera
     name: Opera
     type: browser
@@ -88,6 +95,10 @@ titles:
     winget: Opera.Opera
     recognise:
       - {publisher: Opera Software, name: Opera}
+      - {publisher: Opera Software, name: Opera beta, as: other_edition}
+      - {publisher: Opera Software, name: Opera developer, as: other_edition}
+      - {publisher: Opera Software, name: Opera Air, as: other_edition}
+      - {publisher: Opera Software, name: Opera GX, as: other_edition}
   - id: vivaldi
     name: Vivaldi
     type: browser
@@ -225,6 +236,7 @@ titles:
     winget: TheDocumentFoundation.LibreOffice
     recognise:
       - {publisher: The Document Foundation, name: LibreOffice}
+      - {publisher: The Document Foundation, name: LibreOfficeDev, as: other_edition}
     signer: The Document Foundation
     installer: msi
     close: [soffice.exe, soffice.bin]
@@ -282,6 +294,7 @@ titles:
     winget: Git.Git
     recognise:
       - {publisher: The Git Development Community, name: Git}
+      - {publisher: The Git Development Community, name: Git for Windows SDK, as: not_this}
     signer: Johannes Schindelin
     installer: inno
     close: [git.exe, bash.exe, mintty.exe]
@@ -291,6 +304,7 @@ titles:
     winget: PuTTY.PuTTY
     recognise:
       - {publisher: Simon Tatham, name: PuTTY}
+      - {publisher: Simon Tatham, name: PuTTY CAC, as: not_this}
     signer: Simon Tatham
     installer: msi
     close: [putty.exe, pageant.exe, plink.exe, pscp.exe, psftp.exe, puttygen.exe]
